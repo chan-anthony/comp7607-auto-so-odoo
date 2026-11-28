@@ -3,7 +3,7 @@
     "summary": """Turn inbound order emails into draft quotations and triage non-orders with local-first AI""",
     "category": "Sales/Sales",
     "version": "19.0.1.0.0",
-    "author": "Anthony Chan and Isidore Chan",
+    "author": "Anthony Chan and Isidore Chen",
     "depends": [
         "sale",
     ],

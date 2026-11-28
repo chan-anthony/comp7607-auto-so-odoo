@@ -12,7 +12,7 @@ class ResConfigSettings(models.TransientModel):
 
     email_order_strategy = fields.Selection(
         [('small', 'Qwen only'), ('strong', 'GPT-6.2 Sol only'), ('fallback', 'Qwen with cloud fallback'),
-         ('local_first', 'Local-first risk gate'), ('current_sender', 'Current-sender authorization'),
+         ('local_first', 'Qwen with risk gate'), ('current_sender', 'Current-sender authorization'),
          ('per_line', 'Per-line authorization')],
         string='Extraction strategy', default='small', config_parameter='sale_email_order.strategy',
     )

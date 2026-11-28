@@ -32,9 +32,9 @@
                             Needs: Ollama, Kev and OpenAI.
                         </div>
                         <div class="text-muted mt8" invisible="email_order_strategy != 'current_sender'">
-                            Like the local-first risk gate, but first checks that the person writing now asks to buy now.
+                            Like "Qwen with risk gate", but first checks that the person writing now asks to buy now.
                             Questions and orders with conditions go to review; clear orders that match the small AI are drafted
-                            locally. Risk budget works as for the local-first gate. Turn on "Draft short clear orders locally"
+                            locally. Risk budget works as for "Qwen with risk gate". Turn on "Draft short clear orders locally"
                             to also draft a short instruction such as "Please ship 3 FURN_7800" without waiting for the small AI.
                             Needs: Ollama, Kev and OpenAI.
                         </div>
@@ -45,6 +45,7 @@
                             need no work, link emails to an open case of the same sender, and flag orders that also ask a
                             question. With "Sort non-orders" on, you can also let the small model check each drafted order for an
                             extra question the rules miss, such as "Pls cnfrm the loading time" (needs Ollama).
+                            With "Sort non-orders" on, this is the "Local-first triage" of the project report.
                             Needs: OpenAI only for unclear emails.
                         </div>
                         <div class="mt8" invisible="email_order_strategy != 'fallback'">
@@ -72,7 +73,7 @@
                             <label for="email_order_followup_model" class="o_light_label"/>
                         </div>
                     </setting>
-                    <setting string="Kev verification" help="Kev server used by the Kev fallback, the local-first risk gate and current-sender authorization."
+                    <setting string="Kev verification" help="Kev server used by the Kev fallback, Qwen with risk gate and current-sender authorization."
                              invisible="email_order_strategy not in ('local_first', 'current_sender') and (email_order_strategy != 'fallback' or email_order_fallback_check != 'kev')">
                         <field name="email_order_kev_url"/>
                         <div invisible="email_order_strategy != 'fallback'">

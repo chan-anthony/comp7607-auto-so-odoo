@@ -222,7 +222,7 @@ class SaleEmailOrder(models.Model):
         return settings | LEGACY_STRATEGIES.get(settings['strategy'], {})
 
     def _risk_gate(self, settings, text, result, response, logprobs, trace, path):
-        """Calibrated local-first gate: return the (possibly resolved) result and whether the strong model must decide."""
+        """Calibrated risk gate: return the (possibly resolved) result and whether the strong model must decide."""
         authority = settings['strategy'] == 'current_sender'
         policy = self._risk_policy('authority_policy.json' if authority else 'hybrid_policy.json')
         point = (policy['cuts'] if authority else policy['cuts']['hybrid'])[settings['risk_budget']]

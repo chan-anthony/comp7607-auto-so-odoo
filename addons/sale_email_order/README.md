@@ -14,7 +14,7 @@
 -   'GPT-6.2 Sol only': the strong OpenAI model (key in env 'OPENAI_API_KEY') extracts every email.
 -   'Qwen with cloud fallback': option 'Send to cloud when' = confidence below threshold, or Kev verification above
     the 'Kev error threshold'.
--   'Local-first risk gate': the small answer is scored by a calibrated risk gate ('data/hybrid_policy.json') with
+-   'Qwen with risk gate': the small answer is scored by a calibrated risk gate ('data/hybrid_policy.json') with
     the Kev check and escalated above the risk cut. Options: 'Risk budget' (lowest risk, about 20% or 30% to cloud)
     and 'Local guard' (fake system instructions and old-order tracking questions go to review first).
 -   'Current-sender authorization': only the current sender's unconditional dispatch instruction can draft; the
@@ -23,8 +23,8 @@
 -   'Per-line authorization' (Stage 1): quoted history is clipped, the current turn is split into clauses,
     cancelled / conditional / historical clauses are dropped and each line must cite a dispatch clause with its
     catalogue item and quantity. Unresolved emails go to the strong model, the rest to review.
-    Option 'Sort non-orders' (Stage 2, final system of the project report): non-orders are archived, silently
-    attached to an open case of the same sender and company ('CASE-42', 'Case #42', 'case–42', 'CASE:42'),
+    Option 'Sort non-orders' (Stage 2; with it, this is the report's 'Local-first triage'): non-orders are archived,
+    silently attached to an open case of the same sender and company ('CASE-42', 'Case #42', 'case–42', 'CASE:42'),
     attached with an internal note on the case, or put in the human queue. A draft whose current turn still asks
     something gets 'Human follow-up'. 'Mark staff work complete' clears the follow-up without touching the quotation.
     Option 'Check orders for extra questions with the small model' (with 'Sort non-orders'): the small model is also
